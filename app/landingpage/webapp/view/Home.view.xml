@@ -1,0 +1,110 @@
+<mvc:View controllerName="landingpage.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <VBox id="VboxMain" class="sapUiSmallMargin" >
+        <!--Section 1 Tiles Code: New Request-->
+        <Title id="Title1" text="New Request" level="H5" class="sapUiTinyMarginTop sapUiSmallMarginBottom"/>
+        <f:GridContainer id="Section1Container">
+            <f:layout>
+                <f:GridContainerSettings
+                    id="gcs1"
+                    rowSize="5rem"
+                    columnSize="5rem"
+                    gap="8rem" />
+            </f:layout>
+
+            <GenericTile id="HireTile" header="Hires">
+                <TileContent id="tc1"> 
+                    <ImageContent id="img1" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile>
+
+            <GenericTile id="HireContingentTile" header="Hire Contingent">
+                <TileContent id="tc2"> 
+                    <ImageContent id="img2" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile>
+
+            <GenericTile id="RehireTile" header="Rehire">
+                <TileContent id="tc3"> 
+                    <ImageContent id="img3" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile>
+
+            <GenericTile id="TerminateTile" header="Termintate">
+                <TileContent id="tc4"> 
+                    <ImageContent id="img4" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile>
+           
+           <GenericTile id="ExtendContractTile" header="Extend Contract">
+                <TileContent id="tc5"> 
+                    <ImageContent id="img5" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile>
+
+            <GenericTile id="PayIncreaseTile" header="Pay Increase">
+                <TileContent id="tc6"> 
+                    <ImageContent id="img6" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile>
+        </f:GridContainer>
+
+        <!--Section 2 Tiles Code: Resume Request-->
+        <Title id="Title2" text="Resume Request" level="H5" class="sapUiTinyMarginTop sapUiSmallMarginBottom"/>
+        <f:GridContainer id="Section2Container">
+            <f:layout>
+                <f:GridContainerSettings
+                    id="gcs2"
+                    rowSize="5rem"
+                    columnSize="5rem"
+                    gap="8rem" />
+            </f:layout>
+
+        <GenericTile id="DraftsTile" header="Drafts">
+                <TileContent id="tc7"> 
+                    <ImageContent id="img7" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile>
+
+        <GenericTile id="SentBackTile" header="Sent Back">
+                <TileContent id="tc8"> 
+                    <ImageContent id="img8" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile> 
+
+        <GenericTile id="ErrorTile" header="Errors">
+                <TileContent id="tc9"> 
+                    <ImageContent id="img9" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile>   
+        </f:GridContainer>
+
+        <!--Section 3 Tiles Code: View Requests-->
+        <Title id="Title3" text="View Requests" level="H5" class="sapUiTinyMarginTop sapUiSmallMarginBottom"/>
+        <f:GridContainer id="Section3Container">
+            <f:layout>
+                <f:GridContainerSettings
+                    id="gcs3"
+                    rowSize="5rem"
+                    columnSize="5rem"
+                    gap="8rem" />
+            </f:layout>
+
+            <GenericTile id="LogsTile" header="Logs">
+                <TileContent id="tc10"> 
+                    <ImageContent id="img10" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile>
+
+            <GenericTile id="ReportTile" header="Reports">
+                <TileContent id="tc11"> 
+                    <ImageContent id="img11" src="sap-icon://add-employee" />
+                </TileContent>
+            </GenericTile>
+        </f:GridContainer>
+    </VBox>
+    </Page>
+</mvc:View>

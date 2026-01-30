@@ -1,0 +1,25 @@
+{
+  "welcomeFile": "/landingpage/index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/landingpage/(.*)$",
+      "target": "$1",
+      "localDir": "../app/landingpage/webapp",
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/$",
+      "target": "index.html",
+      "localDir": "../app/landingpage/webapp",
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/odata/v4/employee/(.*)$",
+      "target": "/odata/v4/employee/$1",
+      "destination": "cap-local",
+      "authenticationType": "none",
+      "csrfProtection": false
+    }
+  ]
+}
