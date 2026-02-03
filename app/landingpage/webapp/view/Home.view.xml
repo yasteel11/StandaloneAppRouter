@@ -15,7 +15,7 @@
                     gap="8rem" />
             </f:layout>
 
-            <GenericTile id="HireTile" header="Hires">
+            <GenericTile id="HireTile" header="Hires" press="onHireTilePress">
                 <TileContent id="tc1"> 
                     <ImageContent id="img1" src="sap-icon://add-employee" />
                 </TileContent>
@@ -27,7 +27,7 @@
                 </TileContent>
             </GenericTile>
 
-            <GenericTile id="RehireTile" header="Rehire">
+            <GenericTile id="RehireTile" header="Rehire" press="onRehirePress">
                 <TileContent id="tc3"> 
                     <ImageContent id="img3" src="sap-icon://add-employee" />
                 </TileContent>

@@ -2,7 +2,9 @@ _schema-version: 3.3.0
 ID: mycap
 description: A simple CAP project.
 version: 1.0.0
+
 modules:
+  # Backend Service Module
   - name: mycap-srv
     type: nodejs
     path: gen/srv
@@ -13,26 +15,41 @@ modules:
     parameters:
       buildpack: nodejs_buildpack
       instances: 1
+      memory: 512M
+      disk-quota: 1024M
     build-parameters:
       builder: npm-ci
     requires:
-      - name: mycap-auth
       - name: uaa_mycap
+
+  # Standalone Approuter Module
   - name: mycap-approuter
     type: approuter.nodejs
     path: mycap-approuter
+    parameters:
+      disk-quota: 256M
+      memory: 256M
+      keep-existing-routes: true
+    properties:
+      TENANT_HOST_PATTERN: "^(.*)-${default-uri}"
     requires:
-      - name: mycap_html_repo_runtime
       - name: uaa_mycap
+      - name: mycap_html_repo_runtime
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{srv-url}
+          forwardAuthToken: true
+          timeout: 300000
       - name: mycap-destination-service
         group: destinations
         properties:
           forwardAuthToken: false
           name: ui5
           url: https://ui5.sap.com
-    parameters:
-      disk-quota: 256M
-      memory: 256M
+
+  # UI Deployer Module
   - name: mycap_ui_deployer
     type: com.sap.application.content
     path: .
@@ -43,10 +60,12 @@ modules:
     build-parameters:
       build-result: resources
       requires:
-        - artifacts:
+        - name: landingpage
+          artifacts:
             - landingpage.zip
-          name: landingpage
           target-path: resources/
+
+  # UI Module (Landingpage)
   - name: landingpage
     type: html5
     path: app/landingpage
@@ -56,54 +75,66 @@ modules:
       commands:
         - npm install
         - npm run build:cf
-      supported-platforms:
-        []
+      supported-platforms: []
+
 resources:
+  # XSUAA Service
+  - name: uaa_mycap
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      service-name: mycap-xsuaa-service
+      path: ./xs-security.json
+      config:
+        xsappname: mycap-${org}-${space}
+        tenant-mode: dedicated
+        oauth2-configuration:
+          redirect-uris:
+            - https://*.cfapps.*.hana.ondemand.com/**
+            - https://*.*.applicationstudio.cloud.sap/**
+          credential-types:
+            - binding-secret
+            - x509
+
+  # HTML5 Repo Runtime
   - name: mycap_html_repo_runtime
     type: org.cloudfoundry.managed-service
     parameters:
       service: html5-apps-repo
       service-plan: app-runtime
-  - name: uaa_mycap
-    type: org.cloudfoundry.managed-service
-    parameters:
-      path: ./xs-security.json
-      service: xsuaa
-      service-name: mycap-xsuaa-service
-      service-plan: application
-      config:
-        xsappname: mycap-${org}-${space}
-        tenant-mode: dedicated
-        oauth2-configuration:
-          credential-types:
-            - "binding-secret"
-            - "x509"
+
+  # HTML5 Repo Host
   - name: mycap_html_repo_host
     type: org.cloudfoundry.managed-service
     parameters:
       service: html5-apps-repo
       service-plan: app-host
+
+  # Destination Service
   - name: mycap-destination-service
     type: org.cloudfoundry.managed-service
     parameters:
+      service: destination
+      service-plan: lite
+      service-name: mycap-destination-service
       config:
-        HTML5Runtime_enabled: false
+        HTML5Runtime_enabled: true
         init_data:
           instance:
             destinations:
-              - Authentication: NoAuthentication
-                Name: ui5
+              - Name: ui5
+                Authentication: NoAuthentication
                 ProxyType: Internet
                 Type: HTTP
                 URL: https://ui5.sap.com
             existing_destinations_policy: update
         version: 1.0.0
-      service: destination
-      service-name: mycap-destination-service
-      service-plan: lite
+
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true
+
 build-parameters:
   before-all:
     - builder: custom
